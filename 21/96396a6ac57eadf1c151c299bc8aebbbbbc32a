@@ -1,0 +1,19 @@
+docs/analyze/cluster-resource.md
+  s_1666be699b84a8::t_9ddf61ac0c38d6 3,8,10,28-29,31,34-36,39-40,44,47-48,50,53-59,64,67-69,74-76,78,107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2196396a6ac57eadf1c151c299bc8aebbbbbc32a",
+  "prompts": {},
+  "sessions": {
+    "s_1666be699b84a8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a260c7-5148-79e3-babf-64b3bdf6fedd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Mikhail Swift <mikhail@replicated.com>"
+    }
+  }
+}
