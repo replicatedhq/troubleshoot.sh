@@ -1,16 +1,13 @@
 ---
 title: "Cluster Resource"
-description: "Analyze any attribute collected by the `ClusterResources` Collector"
+description: "Check a field on a Kubernetes resource collected by the clusterResources collector."
 tags: ["analyze"]
 ---
 
 
-The `clusterResource` analyzer can be used to check any attribute of any known resources in the cluster in a generic manner.
+Use the `clusterResource` analyzer to check a field on a Kubernetes resource collected by the [clusterResources collector](/docs/collect/cluster-resources/).
 
-The `clusterResource` analyzer uses data from the [clusterResources collector](/docs/collect/cluster-resources/).
-The `clusterResources` collector is automatically added and is always present.
-
-You must specify the `kind` and `name` attributes. For namespaced resources, use `namespace` to target the Kubernetes resource. For cluster-scoped resources, set `clusterScoped: true`.
+Specify the resource's `kind` and `name`. The analyzer determines the scope from the kind. For example, `kind: node` looks up a node across the cluster. For a namespaced kind such as `cronjob`, set `namespace` if the resource is outside the `default` namespace.
 
 The `yamlPath` attribute is used to specify a dot-delimited YAML path of a property on the Kubernetes resource referenced in `name`.
 The `when` attribute supports standard arithmetic comparison operators.
@@ -28,35 +25,57 @@ Used for uniqueness if multiple analyzers are defined with similar parameters.
 
 **kind**: (Required) The type of Kubernetes resource being targeted by `name`. Values are case-insensitive.
 
-Supported namespaced values:
+Supported namespaced kinds
+
 - `configmap`
+- `cronjob`
 - `daemonset`
 - `deployment`
+- `endpoints`
+- `endpointslice`
+- `event`
 - `ingress`
 - `job`
+- `lease`
+- `limitrange`
 - `networkpolicy`
 - `persistentvolumeclaim` or `pvc`
 - `pod`
+- `poddisruptionbudget`
 - `replicaset`
 - `resourcequota`
+- `role`
+- `rolebinding`
 - `service`
+- `serviceaccount`
 - `statefulset`
 
-Supported cluster-scoped values (require `clusterScoped: true`):
+Supported cluster-scoped kinds
+
+- `certificatesigningrequest`
+- `clusterrole`
+- `clusterrolebinding`
+- `customresourcedefinition`
+- `ingressclass`
 - `mutatingwebhookconfiguration`
 - `namespace`
 - `node`
 - `persistentvolume` or `pv`
+- `priorityclass`
 - `storageclass`
 - `validatingwebhookconfiguration`
+- `volumeattachment`
+
+Use `customresourcedefinition` to check the definition itself. The analyzer does not support individual instances of a custom resource.
 
 **name**: (Required) The name of the resource to check.
 
 **namespace**: (Optional) The namespace to look in for a namespaced resource.
-Defaults to `default`. Ignored when `clusterScoped` is `true`.
+Defaults to `default`. The analyzer ignores this field for cluster-scoped lookups.
 
-**clusterScoped**: (Optional) Set to `true` when `kind` is a cluster-scoped resource. Defaults to `false`.
-If a cluster-scoped `kind` is used without `clusterScoped: true`, the analyzer looks for the resource in a namespace, does not find it, and reports that the resource does not exist.
+**clusterScoped** (optional) overrides the scope inferred from `kind`. Set it to `true` for a cluster-wide lookup or `false` for a namespaced lookup. If the scope conflicts with the kind, the analyzer can report that the resource does not exist.
+
+Earlier versions defaulted to a namespaced lookup for every kind. If your spec omits `clusterScoped` for a cluster-scoped kind, the analyzer can now find the resource and return a pass, warning, or failure based on your outcomes. Keep `clusterScoped: true` if your spec must also run on those versions.
 
 **yamlPath**: (Required) The dot-delimited YAML path of a property on the Kubernetes resource.
 
@@ -85,7 +104,7 @@ metadata:
   name: preflight-sample-pvc
 spec:
   collectors:
-    - cluster-resources: {}
+    - clusterResources: {}
   analyzers:
     - clusterResource:
         checkName: wordpress pvc size
@@ -175,7 +194,6 @@ spec:
         name: standard
         yamlPath: "volumeBindingMode"
         regex: Immediate
-        clusterScoped: true
         outcomes:
           - fail:
               when: "false"
