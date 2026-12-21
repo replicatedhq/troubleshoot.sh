@@ -5,15 +5,21 @@ tags: ["analyze"]
 ---
 
 
-The `imagePullSecret` analyzer passes if the [clusterResources collector](/docs/collect/cluster-resources/) finds credentials for the specified registry in any `kubernetes.io/dockerconfigjson` Secret it can read. The analyzer checks for credentials without contacting the registry or pulling an image. Preflight includes this collector by default.
+The `imagePullSecret` analyzer checks that a secret exists with credentials to pull images from a registry.
+It does not verify that the credentials in the secret are valid.
 
-Starting in Troubleshoot v0.135.0, a single Secret can satisfy checks for multiple registries. For example, if a Secret contains credentials for both `quay.io` and `ghcr.io`, a check for either registry passes. An empty entry such as `"ghcr.io": {}` does not count as credentials.
+The `imagePullSecret` analyzer uses data from the [clusterResources collector](https://troubleshoot.sh/collect/cluster-resources).
+The `clusterResources` collector is automatically added and will always be present.
+
+Starting in Troubleshoot v0.135.0, a single `kubernetes.io/dockerconfigjson` Secret can satisfy checks for multiple registries. For example, if a Secret contains credentials for both `quay.io` and `ghcr.io`, a check for either registry passes. An empty entry such as `"ghcr.io": {}` does not count as credentials.
 
 Earlier collectors recorded only one registry per Secret, so the same check could pass on one run and fail on the next. If a registry is missing from an older bundle, collect a new bundle with v0.135.0 or later.
 
 ## Parameters
 
-**registryName** (required) must match the registry key in the Secret's `auths` object exactly, including any port or path.
+**registryName**: (Required) The name of the registry to check
+
+Use the exact registry key from the Secret's `auths` object, including any port or path.
 
 ```yaml
 apiVersion: troubleshoot.sh/v1beta2
