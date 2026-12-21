@@ -1,0 +1,26 @@
+docs/analyze/image-pull-secrets.md
+  s_1666be699b84a8::t_164a29d728c0d5 8-9,11-14,20-22
+docs/collect/postgresql.md
+  s_1666be699b84a8::t_164a29d728c0d5 8-9
+docs/redact/built-in.md
+  s_1666be699b84a8::t_164a29d728c0d5 8,10
+docs/analyze/cluster-resource.md
+  s_1666be699b84a8::t_126643440adb08 81
+  s_1666be699b84a8::t_164a29d728c0d5 3,8,10-15,31,33,35,59,79,83-86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e65966391e2865ba56b5142b63d709c641e24ac6",
+  "prompts": {},
+  "sessions": {
+    "s_1666be699b84a8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a260c7-5148-79e3-babf-64b3bdf6fedd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Mikhail Swift <mikhail@replicated.com>"
+    }
+  }
+}
