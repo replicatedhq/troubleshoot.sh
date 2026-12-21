@@ -1,0 +1,39 @@
+docs/collect/postgresql.md
+  s_1666be699b84a8::t_1087366147f10a 39
+  s_1666be699b84a8::t_8d970e456a0399 8,33-38,40-70
+  s_1666be699b84a8::t_f86034023201d0 71
+docs/analyze/image-pull-secrets.md
+  s_1666be699b84a8::t_1087366147f10a 8
+  s_1666be699b84a8::t_8d970e456a0399 10-12,16
+docs/redact/built-in.md
+  s_1666be699b84a8::t_281338d49b52cc 8-10
+docs/collect/cluster-resources.md
+  s_1666be699b84a8::t_1087366147f10a 59
+  s_1666be699b84a8::t_8d970e456a0399 57-58,60-67
+docs/analyze/cluster-resource.md
+  s_1666be699b84a8::t_8d970e456a0399 10
+  s_1666be699b84a8::t_281338d49b52cc 26,78
+docs/redact/redactors.md
+  s_1666be699b84a8::t_281338d49b52cc 41-42,44-45,47-48,50-74,76-79,81-83
+  s_1666be699b84a8::t_1087366147f10a 43,46,49,75,80
+docs/support-bundle/discover-cluster-specs.md
+  s_1666be699b84a8::t_281338d49b52cc 14-15
+docs/preflight/v1beta3-guide.md
+  s_1666be699b84a8::t_8d970e456a0399 100-101
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3001c5cf14087a1d7143c8df29eeb70b7a7aa742",
+  "prompts": {},
+  "sessions": {
+    "s_1666be699b84a8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a260c7-5148-79e3-babf-64b3bdf6fedd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Mikhail Swift <mikhail@replicated.com>"
+    }
+  }
+}
