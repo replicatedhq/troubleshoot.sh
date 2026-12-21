@@ -38,6 +38,49 @@ This is divided into two sub-objects - `fileSelector` (containing `file` or `fil
 
 **Important:** Do not include sensitive data in redactor specifications. Redactor specs are passed to Troubleshoot in plain text and may be stored in plain text locations such as ConfigMaps. Instead, use patterns such as `regex` or `yamlPath` to redact values without embedding the values themselves.
 
+## Skip built-in redactors for reviewed files
+
+In `support-bundle` v0.135.0 and later, use `spec.builtinRedactors.excludeFiles` to skip built-in redactors for selected paths. The files remain in the bundle, and matching custom rules still run. Earlier versions ignore `excludeFiles` and continue to apply built-in rules.
+
+:::caution
+Only exclude files you have reviewed for sensitive data. If no custom rule matches an excluded file, its contents remain unchanged in the bundle. Inspect the generated bundle before sharing it.
+:::
+
+Save the following example as `redactor.yaml`. It skips built-in rules for `.log` files directly under `myapp/loki-export/` and still masks customer IDs in those files.
+
+```yaml
+apiVersion: troubleshoot.sh/v1beta2
+kind: Redactor
+metadata:
+  name: reviewed-exports
+spec:
+  builtinRedactors:
+    excludeFiles:
+      - myapp/loki-export/*.log
+  redactors:
+    - name: customer-id
+      fileSelector:
+        file: myapp/loki-export/*.log
+      removals:
+        regex:
+          - redactor: '(customer_id=)(?P<mask>[a-zA-Z0-9-]+)'
+```
+
+Pass the spec explicitly when you [collect the bundle](/docs/support-bundle/collecting/#apply-custom-redactors-from-files-urls-or-cluster-resources).
+
+```shell
+kubectl support-bundle ./support-bundle.yaml --redactors ./redactor.yaml
+```
+
+In `myapp/loki-export/app.log`, the custom rule changes `customer_id=abc-123` to `customer_id=***HIDDEN***`. Built-in rules still run on `myapp/loki-export/archive/app.log`.
+
+- Use paths relative to the bundle root, with `/` as the separator. A single `*` matches within one path component. Use `**` to match across directories.
+- Troubleshoot combines exclusions from explicitly supplied Redactor specs. Specs discovered by `--load-cluster-specs` or loaded through a SupportBundle's `spec.uri` can add custom rules, but their exclusions are ignored.
+- If a file has multiple names through symbolic links, every name must match an exclusion. Built-in rules still run on files inside nested archives.
+- If you configure `uploadResultsTo.redactUri`, the uploaded report lists the paths that skipped built-in rules under `redactions.skippedBuiltinRedactors`. The report omits this field when no files skipped built-in rules.
+
+## Custom redactor fields
+
 ### `file` and `files`
 
 If a `file` or set of `files` are specified, then the redactor will only be applied to files matching those.

@@ -5,8 +5,7 @@ tags: ["collect"]
 ---
 
 
-The data collector will validate and add information about a PostgreSQL server to a support bundle.
-The collector uses the network of the process running the support bundle CLI.
+The `postgres` collector checks connectivity to a PostgreSQL server and reports its version. It connects from the process running the preflight check or collecting the support bundle.
 
 - **Inside a pod:** requests use cluster networking, and in-cluster DNS (e.g. `*.svc.cluster.local`) resolves.
 - **Outside the cluster (CI runners, local machines):** requests use the host network, and in-cluster DNS names will not resolve.
@@ -30,6 +29,45 @@ If your password contains special characters, like `@`, `#`, `&`, etc., you may 
 TLS parameters are required whenever connections to the target postgres server are encrypted using TLS. The server can be configured to authenticate clients (`mTLS`) or to secure the connection (`TLS`). In `mTLS` mode, the required parameters are `client certificate`, `private key` and a `CA certificate`. If the server is configured to encrypt only the connection, then only the `CA certificate` is required. When the `skipVerify` option is set to `true`, then verifying the server certificate can be skipped. The `skipVerify` option is available only in `TLS` mode.
 
 **Note:** Parameters to pass in Certificate Revocation Lists (CRL) and Online Certificate Status Protocol (OSCP) links are not supported.
+
+## Read the connection URI from a Secret
+
+Starting in Troubleshoot v0.135.0, a v1beta3 application preflight can read the PostgreSQL connection URI from a Kubernetes Secret at runtime. This lets you use the same check for a bundled database and an external database if both store the URI under the same Secret name and key.
+
+The Secret must exist before the check runs. Store the **complete connection URI**, including any credentials, in the referenced key. The collector uses the value as the entire `uri` field. It cannot substitute a password into a URI.
+
+The following preflight reads the `uri` key from the `postgres-credentials` Secret in the `databases` namespace. Grant the identity running the preflight permission to `get` that Secret. Run the check from a location that can reach the database.
+
+```yaml
+apiVersion: troubleshoot.sh/v1beta3
+kind: Preflight
+metadata:
+  name: check-postgres
+spec:
+  collectors:
+    - postgres:
+        collectorName: app-db
+        uri:
+          valueFrom:
+            secretKeyRef:
+              namespace: databases
+              name: postgres-credentials
+              key: uri
+  analyzers:
+    - postgres:
+        collectorName: app-db
+        checkName: PostgreSQL connection
+        outcomes:
+          - fail:
+              when: "connected == false"
+              message: Could not connect to PostgreSQL
+          - pass:
+              message: Connected to PostgreSQL
+```
+
+If you omit `secretKeyRef.namespace`, the collector uses the preflight's `metadata.namespace` or, if unset, the namespace from the Kubernetes client configuration.
+
+A dry run preserves the reference. If the Secret or key is missing or access is denied at runtime, the PostgreSQL check fails and unrelated checks still run.
 
 ## Example Collector Definitions
 

@@ -11,6 +11,8 @@ You can use the `--load-cluster-specs` flag with the `support-bundle` CLI to dis
 
 For Troubleshoot v0.42.0 and later, you can specify multiple specs on the command line. When you use the `--load-cluster-specs` flag, Troubleshoot applies the specs that you provide on the command line as well as any specs discovered in the cluster.
 
+Discovered Redactor specs can add custom rules, but Troubleshoot ignores `spec.builtinRedactors.excludeFiles` in those specs. To [skip built-in redactors for reviewed files](/docs/redact/redactors/#skip-built-in-redactors-for-reviewed-files), pass the trusted spec explicitly with `--redactors`.
+
 :::note
 The `--load-cluster-specs` flag is only available for the `support-bundle` CLI, not the `preflight` CLI. Preflight checks are designed to run before an application is installed or upgraded, so there are no application-deployed specs in the cluster to discover. For more information, see [Run Preflight Checks using the CLI](/docs/preflight/cli-usage).
 :::

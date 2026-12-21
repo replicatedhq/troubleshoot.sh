@@ -7,7 +7,7 @@ tags: ["analyze"]
 
 Use the `clusterResource` analyzer to check a field on a Kubernetes resource collected by the [clusterResources collector](/docs/collect/cluster-resources/).
 
-Specify the resource's `kind` and `name`. The analyzer determines the scope from the kind. For example, `kind: node` looks up a node across the cluster. For a namespaced kind such as `cronjob`, set `namespace` if the resource is outside the `default` namespace.
+Specify the resource's `kind` and `name`. In Troubleshoot v0.135.0 and later, the analyzer infers the scope from the kind unless you set `clusterScoped`. For example, `kind: node` looks up a node across the cluster. For a namespaced kind such as `cronjob`, set `namespace` if the resource is outside the `default` namespace.
 
 The `yamlPath` attribute is used to specify a dot-delimited YAML path of a property on the Kubernetes resource referenced in `name`.
 The `when` attribute supports standard arithmetic comparison operators.
@@ -23,7 +23,7 @@ The same message appears when the analyzer can't look up the resource for other 
 **checkName**: (Optional) Analyzer name.
 Used for uniqueness if multiple analyzers are defined with similar parameters.
 
-**kind**: (Required) The type of Kubernetes resource being targeted by `name`. Values are case-insensitive.
+**kind**: (Required) The type of Kubernetes resource being targeted by `name`. Values are case-insensitive. The following lists show the kinds supported in v0.135.0.
 
 Supported namespaced kinds
 
@@ -75,7 +75,7 @@ Defaults to `default`. The analyzer ignores this field for cluster-scoped lookup
 
 **clusterScoped** (optional) overrides the scope inferred from `kind`. Set it to `true` for a cluster-wide lookup or `false` for a namespaced lookup. If the scope conflicts with the kind, the analyzer can report that the resource does not exist.
 
-Earlier versions defaulted to a namespaced lookup for every kind. If your spec omits `clusterScoped` for a cluster-scoped kind, the analyzer can now find the resource and return a pass, warning, or failure based on your outcomes. Keep `clusterScoped: true` if your spec must also run on those versions.
+Before v0.135.0, omitting `clusterScoped` meant a namespaced lookup, even for cluster-scoped resources. After an upgrade, a check that previously reported a missing resource can now pass, warn, or fail based on your outcomes. Explicit `true` and `false` settings still work as before. For compatibility with older versions, keep `clusterScoped: true` when checking a cluster-scoped kind they support.
 
 **yamlPath**: (Required) The dot-delimited YAML path of a property on the Kubernetes resource.
 

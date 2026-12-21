@@ -5,7 +5,9 @@ tags: ["redact"]
 ---
 
 
-Automatically enabled is a set of built in redactors. They use a combination of `regex` matching and `yamlPath` targeting:
+Troubleshoot enables built-in redactors by default. For support bundles, you can [skip built-in redactors for reviewed files](/docs/redact/redactors/#skip-built-in-redactors-for-reviewed-files) while keeping custom rules active.
+
+Built-in redactors use `regex` and `yamlPath` to find sensitive data.
 
 ### Single-line regex redactors
 
