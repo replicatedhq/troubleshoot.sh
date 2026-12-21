@@ -78,7 +78,7 @@ Use `customresourcedefinition` to check the definition itself. The analyzer does
 **namespace**: (Optional) The namespace to look in for a namespaced resource.
 Defaults to `default`. Ignored when `clusterScoped` is `true`.
 
-**clusterScoped**: (Optional) In v0.135.0 and later, set this field to override the inferred scope. Use `true` for a cluster-wide lookup or `false` for a namespaced lookup. If you omit this field, a check that previously reported a missing cluster-scoped resource can now pass, warn, or fail based on your outcomes.
+**clusterScoped**: (Optional) In v0.135.0 and later, set this field to override the inferred scope. Use `true` for a cluster-wide lookup or `false` for a namespaced lookup.
 
 :::note[Before v0.135.0]
 **clusterScoped**: (Optional) Set to `true` when `kind` is a cluster-scoped resource. Defaults to `false`.
@@ -202,6 +202,7 @@ spec:
         name: standard
         yamlPath: "volumeBindingMode"
         regex: Immediate
+        clusterScoped: true
         outcomes:
           - fail:
               when: "false"

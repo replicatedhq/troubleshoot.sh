@@ -88,6 +88,10 @@ Globbing is used to match files.
 For instance, `/my/test/glob/*` will match `/my/test/glob/file` but will not match `/my/test/glob/subdir/file`.
 If neither `file` or `files` are specified, then the redactor will be applied to all files.
 
+:::note
+In Troubleshoot v0.135.0 and later, redaction fails if a bundle contains a symbolic link to a directory and any custom redactor uses `fileSelector.file` or `fileSelector.files`. Remove the directory symlink or use only global redactors by omitting `fileSelector` from each custom redactor.
+:::
+
 ### `values`
 
 All entries in `values` will be replaced with the string `***HIDDEN***`.
