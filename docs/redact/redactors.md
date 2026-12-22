@@ -66,7 +66,7 @@ spec:
           - redactor: '(customer_id=)(?P<mask>[a-zA-Z0-9-]+)'
 ```
 
-Pass the spec explicitly when you [collect the bundle](/docs/support-bundle/collecting/#apply-custom-redactors-from-files-urls-or-cluster-resources).
+To use the local file, pass it with `--redactors` when you [collect the bundle](/docs/support-bundle/collecting/#apply-custom-redactors-from-files-urls-or-cluster-resources).
 
 ```shell
 kubectl support-bundle ./support-bundle.yaml --redactors ./redactor.yaml
@@ -75,7 +75,8 @@ kubectl support-bundle ./support-bundle.yaml --redactors ./redactor.yaml
 In `myapp/loki-export/app.log`, the custom rule changes `customer_id=abc-123` to `customer_id=***HIDDEN***`. Built-in rules still run on `myapp/loki-export/archive/app.log`.
 
 - Use paths relative to the bundle root, with `/` as the separator. A single `*` matches within one path component. Use `**` to match across directories.
-- Troubleshoot combines exclusions from explicitly supplied Redactor specs. Specs discovered by `--load-cluster-specs` or loaded through a SupportBundle's `spec.uri` can add custom rules, but their exclusions are ignored.
+- In v0.135.2 and later, Troubleshoot combines exclusions from explicitly supplied Redactors and [Redactors discovered in the cluster](/docs/support-bundle/discover-cluster-specs/). In v0.135.0 and v0.135.1, only explicitly supplied Redactors can exclude files.
+- Redactors loaded through a SupportBundle's `spec.uri` can add custom rules, but Troubleshoot ignores their exclusions.
 - If a file has multiple names through symbolic links, every name must match an exclusion. Built-in rules still run on files inside nested archives.
 - If you configure `uploadResultsTo.redactUri`, the uploaded report lists the paths that skipped built-in rules under `redactions.skippedBuiltinRedactors`. The report omits this field when no files skipped built-in rules.
 
