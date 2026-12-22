@@ -12,6 +12,8 @@ The `clusterResources` collector is automatically added and is always present.
 
 You must specify the `kind` and `name` attributes. For namespaced resources, use `namespace` to target the Kubernetes resource. For cluster-scoped resources, set `clusterScoped: true`.
 
+Starting in Troubleshoot v0.135.0, you can omit `clusterScoped`. The analyzer infers the scope from `kind`. For example, it looks up a `node` across the cluster and a `cronjob` in the specified namespace or `default`.
+
 The `yamlPath` attribute is used to specify a dot-delimited YAML path of a property on the Kubernetes resource referenced in `name`.
 The `when` attribute supports standard arithmetic comparison operators.
 
@@ -28,35 +30,60 @@ Used for uniqueness if multiple analyzers are defined with similar parameters.
 
 **kind**: (Required) The type of Kubernetes resource being targeted by `name`. Values are case-insensitive.
 
+The following lists show the kinds supported in v0.135.0.
+
 Supported namespaced values:
 - `configmap`
+- `cronjob`
 - `daemonset`
 - `deployment`
+- `endpoints`
+- `endpointslice`
+- `event`
 - `ingress`
 - `job`
+- `lease`
+- `limitrange`
 - `networkpolicy`
 - `persistentvolumeclaim` or `pvc`
 - `pod`
+- `poddisruptionbudget`
 - `replicaset`
 - `resourcequota`
+- `role`
+- `rolebinding`
 - `service`
+- `serviceaccount`
 - `statefulset`
 
-Supported cluster-scoped values (require `clusterScoped: true`):
+Supported cluster-scoped values (require `clusterScoped: true` before v0.135.0):
+- `certificatesigningrequest`
+- `clusterrole`
+- `clusterrolebinding`
+- `customresourcedefinition`
+- `ingressclass`
 - `mutatingwebhookconfiguration`
 - `namespace`
 - `node`
 - `persistentvolume` or `pv`
+- `priorityclass`
 - `storageclass`
 - `validatingwebhookconfiguration`
+- `volumeattachment`
+
+Use `customresourcedefinition` to check the definition itself. The analyzer does not support individual instances of a custom resource.
 
 **name**: (Required) The name of the resource to check.
 
 **namespace**: (Optional) The namespace to look in for a namespaced resource.
 Defaults to `default`. Ignored when `clusterScoped` is `true`.
 
+**clusterScoped**: (Optional) In v0.135.0 and later, set this field to override the inferred scope. Use `true` for a cluster-wide lookup or `false` for a namespaced lookup.
+
+:::note[Before v0.135.0]
 **clusterScoped**: (Optional) Set to `true` when `kind` is a cluster-scoped resource. Defaults to `false`.
 If a cluster-scoped `kind` is used without `clusterScoped: true`, the analyzer looks for the resource in a namespace, does not find it, and reports that the resource does not exist.
+:::
 
 **yamlPath**: (Required) The dot-delimited YAML path of a property on the Kubernetes resource.
 
@@ -85,7 +112,7 @@ metadata:
   name: preflight-sample-pvc
 spec:
   collectors:
-    - cluster-resources: {}
+    - clusterResources: {}
   analyzers:
     - clusterResource:
         checkName: wordpress pvc size

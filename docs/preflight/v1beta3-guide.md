@@ -97,6 +97,8 @@ spec:
     {{- end }}
 ```
 
+If your PostgreSQL connection URI is generated during installation, you can [read the URI from a Kubernetes Secret](/docs/collect/postgresql/#read-the-connection-uri-from-a-secret) in v0.135.0 or later. The `postgres` collector resolves the reference when the check runs, so you can keep credentials out of Helm values.
+
 ## Use Helm Templating
 
 This section describes how to use Helm templating when authoring v1beta3 Preflight specs.

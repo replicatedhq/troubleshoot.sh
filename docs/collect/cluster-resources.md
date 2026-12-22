@@ -54,6 +54,17 @@ spec:
 
 When the `clusterResources` collector is executed, it will include the following file(s):
 
+### `/cluster-resources/image-pull-secrets/[namespace]/[name].json`
+
+The collector records registry names and usernames in one file per `kubernetes.io/dockerconfigjson` Secret. Starting in v0.135.0, it checks each `auths` entry independently. It skips empty or malformed entries and omits the file if none qualify. The [Image Pull Secrets analyzer](/docs/analyze/image-pull-secrets/) checks the registry names in these files.
+
+```json
+{
+  "quay.io": "build-bot",
+  "ghcr.io": "deploy-bot"
+}
+```
+
 ### `/cluster-resources/namespaces.json`
 
 This file contains information about all known namespaces in the cluster

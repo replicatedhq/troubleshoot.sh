@@ -7,6 +7,8 @@ tags: ["redact"]
 
 Automatically enabled is a set of built in redactors. They use a combination of `regex` matching and `yamlPath` targeting:
 
+For support bundles, you can [skip built-in redactors for reviewed files](/docs/redact/redactors/#skip-built-in-redactors-for-reviewed-files) while keeping custom rules active.
+
 ### Single-line regex redactors
 
 - Redact values for environment variables that look like AWS Secret Access Keys
