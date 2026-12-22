@@ -1,0 +1,22 @@
+docs/redact/redactors.md
+  s_1666be699b84a8::t_ce065b4b529a81 69,78-79
+docs/support-bundle/discover-cluster-specs.md
+  s_1666be699b84a8::t_ce065b4b529a81 14-15
+  s_1666be699b84a8::t_709a50f6841b46 16-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2f524da2e9043d90ac8872613d6d9296748bca09",
+  "prompts": {},
+  "sessions": {
+    "s_1666be699b84a8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a260c7-5148-79e3-babf-64b3bdf6fedd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Mikhail Swift <mikhail@replicated.com>"
+    }
+  }
+}
