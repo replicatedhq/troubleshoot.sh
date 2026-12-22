@@ -89,8 +89,33 @@ spec:
 
 ## Included resources
 
-When this collector is executed, it will include the following files in a support bundle:
-`/helm/[namespace].json`
+The collector writes files relative to the support bundle root.
+
+- `helm/[namespace].json` contains the releases collected in that namespace when `releaseName` is omitted.
+- `helm/[namespace]/[release-name].json` contains the named release when `releaseName` is set.
+- `helm/errors.json` contains error messages if Helm collection fails.
+
+These paths are independent of `collectorName`.
+
+In the named release example above, add this analyzer under `spec`.
+
+```yaml
+analyzers:
+  - jsonCompare:
+      checkName: MySQL chart
+      fileName: helm/default/mysql-1692919203.json
+      jsonPath: "{[0].chart}"
+      value: '"mysql"'
+      outcomes:
+        - fail:
+            when: "false"
+            message: The release uses a different chart.
+        - pass:
+            when: "true"
+            message: The release uses the mysql chart.
+```
+
+Each release file contains an array of releases and their history.
 
 ```json
 [
@@ -114,10 +139,11 @@ When this collector is executed, it will include the following files in a suppor
           "registry": "docker.io",
           "repository": "bitnami/git",
           "tag": "2.41.0-debian-11-r76"
-        },
-      },
+        }
+      }
     }
-  }
+  ]
+ }
 ]
 ```
 
